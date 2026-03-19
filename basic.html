@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Basic XSS</title>
+</head>
+<body>
+
+<nav>
+<a href="basic.html">Basic</a> |
+<a href="attribute.html">Attribute</a> |
+<a href="event.html">Event</a> |
+<a href="stored.html">Stored</a> |
+<a href="filter.html">Filter</a>
+</nav>
+
+<h2>Basic XSS</h2>
+
+<input id="input">
+<button onclick="run()">Run</button>
+
+<div id="output"></div>
+
+<script>
+function run() {
+  let val = document.getElementById("input").value;
+  document.getElementById("output").innerHTML = val;
+}
+</script>
+
+</body>
+</html>

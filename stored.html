@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Stored XSS</title>
+</head>
+<body>
+
+<nav>
+<a href="basic.html">Basic</a> |
+<a href="attribute.html">Attribute</a> |
+<a href="event.html">Event</a> |
+<a href="stored.html">Stored</a> |
+<a href="filter.html">Filter</a>
+</nav>
+
+<h2>Stored XSS</h2>
+
+<textarea id="input"></textarea>
+<button onclick="save()">Save</button>
+
+<div id="output"></div>
+
+<script>
+function save() {
+  let val = document.getElementById("input").value;
+  localStorage.setItem("xss", val);
+  render();
+}
+
+function render() {
+  let val = localStorage.getItem("xss");
+  document.getElementById("output").innerHTML = val;
+}
+
+render();
+</script>
+
+</body>
+</html>
